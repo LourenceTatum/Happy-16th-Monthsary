@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Monthsary, My Love</title>
+<!-- Fonts (need internet; elegant serif/sans fallbacks are set in style.css) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Lily illustration, drawn once and reused everywhere with <use href="#lily"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lily" viewBox="0 0 200 200">
+    <defs><path id="petal" d="M100 100C66 74 64 30 100 4c36 26 34 70 0 96z"/></defs>
+    <g fill="currentColor">
+      <!-- back petals (softer) -->
+      <use href="#petal" opacity=".55" transform="rotate(30 100 100)"/>
+      <use href="#petal" opacity=".55" transform="rotate(90 100 100)"/>
+      <use href="#petal" opacity=".55" transform="rotate(150 100 100)"/>
+      <use href="#petal" opacity=".55" transform="rotate(210 100 100)"/>
+      <use href="#petal" opacity=".55" transform="rotate(270 100 100)"/>
+      <use href="#petal" opacity=".55" transform="rotate(330 100 100)"/>
+      <!-- front petals -->
+      <use href="#petal" transform="rotate(0 100 100)"/>
+      <use href="#petal" transform="rotate(60 100 100)"/>
+      <use href="#petal" transform="rotate(120 100 100)"/>
+      <use href="#petal" transform="rotate(180 100 100)"/>
+      <use href="#petal" transform="rotate(240 100 100)"/>
+      <use href="#petal" transform="rotate(300 100 100)"/>
+    </g>
+    <g stroke="#3F7654" stroke-width="1" opacity=".35" fill="none">
+      <path d="M100 98V20"/><path d="M100 100L40 64M100 100l60-36M100 100l-60 72M100 100l60 72M100 100v78"/>
+    </g>
+    <!-- gold stamens -->
+    <g stroke="#C6B77A" stroke-width="2" fill="#C6B77A" stroke-linecap="round">
+      <path d="M100 100Q92 76 84 58"/><circle cx="84" cy="57" r="3.5"/>
+      <path d="M100 100Q100 74 100 50"/><circle cx="100" cy="49" r="3.5"/>
+      <path d="M100 100Q108 76 116 58"/><circle cx="116" cy="57" r="3.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Floating navigation -->
+<nav class="nav" aria-label="Sections">
+  <a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#letter">Letter</a><a href="#surprise">Surprise</a>
+</nav>
+
+<!-- 1. HERO -->
+<header class="hero" id="top">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <svg class="lily hero-lily l1" aria-hidden="true"><use href="#lily"/></svg>
+  <svg class="lily hero-lily l2" aria-hidden="true"><use href="#lily"/></svg>
+  <div class="hero-card glass">
+    <svg class="lily crest" aria-hidden="true"><use href="#lily"/></svg>
+    <h1>Happy 16th Monthsary, Baneyneyyy!</h1>
+    <p class="sub" id="heroSub"></p>
+    <button class="btn" id="openLetter">Open My Letter</button>
+  </div>
+</header>
+
+<!-- 2. LOVE STORY -->
+<section class="section" id="story">
+  <h2>Our Love Story</h2>
+  <p class="lead">Every little moment that brought us here.</p>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- 3. GALLERY -->
+<section class="section tint" id="gallery">
+  <h2>Our Photos</h2>
+  <p class="lead">Pindott moo para lumaki hihi.</p>
+  <div class="gallery" id="gallery-grid"></div>
+</section>
+
+<!-- 4. LETTER -->
+<section class="section" id="letter">
+  <h2>A Letter For You</h2>
+  <article class="paper" aria-live="polite">
+    <svg class="lily corner" aria-hidden="true"><use href="#lily"/></svg>
+    <p id="letterText" class="typed"></p>
+    <button class="btn ghost" id="replay" hidden>Read it again</button>
+  </article>
+</section>
+
+<!-- 5. SURPRISE -->
+<section class="section" id="surprise">
+  <h2>One More Thing</h2>
+  <button class="btn" id="surpriseBtn">Click for a Surprise</button>
+  <div class="reveal glass" id="reveal" aria-hidden="true">
+    <svg class="lily" aria-hidden="true"><use href="#lily"/></svg>
+    <p id="surpriseText"></p>
+  </div>
+</section>
+
+<!-- 6. FOOTER -->
+<footer class="footer">
+  <svg class="lily" aria-hidden="true"><use href="#lily"/></svg>
+  <p class="made">Made with love, just for you.</p>
+  <p id="footNames"></p>
+</footer>
+
+<!-- Photo viewer -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="closeLb" aria-label="Close photo">&times;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
